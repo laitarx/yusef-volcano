@@ -1,0 +1,14 @@
+What the MIT licence in LICENSE covers: the code, the Blender scripts, the ten words
+and the 3D models (rally.glb, buggy.glb, truck_rival.glb).
+The models in this repository were rebuilt by Yusef AI from the original Blender
+scripts, with the Yusef AI name on them. The Yusef AI name, logo and character are
+not covered by the licence.
+
+Based on: make-3d-look-real-v2 by AIUNIQreate, MIT licence,
+https://github.com/aiuniqreate/volcano-rally
+
+Third-party parts, under their own terms:
+- three.js, MIT licence, https://github.com/mrdoob/three.js (loaded from a CDN, not included)
+- meshoptimizer, copyright Arseny Kapoulkine, MIT licence, see meshopt_LICENSE.txt
+- Rocks, ground, metal and sky from Poly Haven, CC0, https://polyhaven.com
+  (downloaded by get_assets.py, not included)

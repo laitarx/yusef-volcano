@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf8><title>Volcano rally · yusef-volcano</title><body style="margin:0;background:#111;overflow:hidden">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+<script type=module>
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {makeReal} from './real.js';
+const load=async f=>(await new GLTFLoader().loadAsync(f)).scene;
+async function make(W,H,ratio=1,opt={}){
+  const renderer=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(ratio);renderer.setSize(W,H);document.body.appendChild(renderer.domElement);
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(52,W/H,.1,2500);
+  const real=await makeReal({renderer,scene,camera,world:'volcano',assets:'assets',
+    hero:await load('rally.glb'),wheelRadius:.37,
+    look:{fogFar:.0007,sky:.40,sunPower:8.6,sun:'#ffd3a0'},
+    shot:{back:10.2,up:2.85,aim:2.0,side:.35,ahead:9,look:-.35},
+    flames:[-.27,-.10,.10,.27].map((x,i)=>({at:[x,.555,2.19],len:[.75,.98,.92,.7][i],width:.36,seed:i*7+1})),
+    rivals:[
+      {object:await load('truck_rival.glb'),ahead:17,side:3.6,yaw:.05,wheelRadius:.47},
+      {object:await load('buggy.glb'),ahead:12,side:-3.3,yaw:-.03,wheelRadius:.40,colors:{paint:'#f0a800',paint_frame:'#ffb400',paint_white:'#c8240c'}}],
+    ...opt});
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.imageSmoothingQuality='high';
+  window.shot=t=>{real.frame(t);x.drawImage(renderer.domElement,0,0,W,H);return c.toDataURL('image/jpeg',.95).split(',')[1];};
+  return real;
+}
+window.make=async(...a)=>{await make(...a);return true;};window.ready=1;
+// opened by hand: play it. scripts/shot.mjs adds #shot and drives it itself
+if(location.hash!=='#shot'){const real=await make(innerWidth,innerHeight,.75);const s=performance.now();(function go(){real.frame(9+(performance.now()-s)/1000%25);requestAnimationFrame(go);})();}
+</script>
